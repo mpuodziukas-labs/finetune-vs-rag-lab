@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Dependency freeze now carries sha256 hashes for every pin (same versions), so installs run in hash-checking mode.
+
 ## 0.1.0
 - Fine-tune versus retrieval comparison with hash-pinned receipts, bootstrap statistics and a selftest of planted defects.
 - Senior files: dependency freeze, runbook, decision records, term map.
