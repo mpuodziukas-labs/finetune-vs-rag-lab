@@ -40,7 +40,9 @@ Contents: [Run it](#run-it) | [Limits](#honesty-statement-and-limitations) | [Re
 uv sync --group dev --frozen && bash scripts/verify.sh
 ```
 
-Last line: `GREEN 15/15 checks` (`14/14` if the optional `dewatermark` prose linter is not installed). It re-checks the committed receipts, the split, the audit and every README number, about 25 seconds. The first run downloads the pinned dataset and tokenizer from model host provider-a (sha256-checked), so it needs network; `HF_HUB_OFFLINE=1` turns the cold clone RED. `make run` re-measures everything (about 11 minutes) and is not needed to check the claims.
+A cold clone with pytest, numpy and pyyaml needs no model or network: `make test`, `make mutants` (5 planted defects), `make regen` (rebuilds the result blocks; `git diff` stays empty).
+
+Last line: `GREEN 15/15 checks`, about 25 seconds. The first run downloads the pinned dataset and tokenizer from model host provider-a (sha256-checked), so it needs network; `HF_HUB_OFFLINE=1` turns the cold clone RED. `make run` re-measures everything (about 11 minutes).
 
 **Real versus recorded:** every receipt is the output of a real run of this code (a model forward pass on a CPU); nothing is replayed from a cassette or simulated. No paid API is called.
 

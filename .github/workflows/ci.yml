@@ -15,5 +15,10 @@ jobs:
         env:
           DEWATERMARK_OPTIONAL: "1"
         run: bash scripts/ci-local.sh
+      - name: Result blocks match the receipts
+        run: |
+          make regen
+          git diff --exit-code README.md receipts/results.json docs/training_curve.svg
+      - run: make mutants
   # Full `make verify` additionally needs receipts/ from `make run` (about 11 minutes on CPU),
   # so it is run locally and its output is the receipt of record (demo/verify.transcript.txt).

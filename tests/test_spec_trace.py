@@ -65,7 +65,7 @@ def trace(
 def status_rows() -> dict[str, int]:
     text = (ROOT / "SPEC.md").read_text(encoding="utf-8")
     block = text.split("<!-- STATUS:BEGIN -->")[1].split("<!-- STATUS:END -->")[0]
-    return {m.group(1): int(m.group(3)) for m in re.finditer(r"^\| (R\d\d) \| (\w+) \| (\d+) \|$", block, re.M)}
+    return {m.group(1): int(m.group(3)) for m in re.finditer(r"^\| (R\d\d) \| (\w+) \| (\d+) \| `python3 scripts/spec_run\.py \1` \|$", block, re.M)}
 
 
 def test_trace_two_way() -> None:

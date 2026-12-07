@@ -113,35 +113,35 @@ Tests: test_import_helper_finds_a_known_edge, test_derived_producer_set_covers_c
 ## Status
 
 <!-- STATUS:BEGIN -->
-| id | status | tests |
-|---|---|---|
-| R01 | tested | 4 |
-| R02 | tested | 2 |
-| R03 | tested | 3 |
-| R04 | tested | 4 |
-| R05 | tested | 3 |
-| R06 | tested | 1 |
-| R07 | tested | 7 |
-| R08 | tested | 1 |
-| R09 | tested | 1 |
-| R10 | tested | 1 |
-| R11 | tested | 3 |
-| R12 | tested | 5 |
-| R13 | tested | 5 |
-| R14 | tested | 6 |
-| R15 | tested | 5 |
-| R16 | tested | 2 |
-| R17 | tested | 4 |
-| R18 | tested | 0 |
-| R19 | tested | 2 |
-| R20 | tested | 1 |
-| R21 | tested | 1 |
-| R22 | tested | 2 |
-| R23 | tested | 1 |
-| R24 | tested | 2 |
-| R25 | tested | 3 |
-| R26 | tested | 10 |
-| R27 | tested | 18 |
+| id | status | tests | proof command |
+|---|---|---|---|
+| R01 | tested | 4 | `python3 scripts/spec_run.py R01` |
+| R02 | tested | 2 | `python3 scripts/spec_run.py R02` |
+| R03 | tested | 3 | `python3 scripts/spec_run.py R03` |
+| R04 | tested | 4 | `python3 scripts/spec_run.py R04` |
+| R05 | tested | 3 | `python3 scripts/spec_run.py R05` |
+| R06 | tested | 1 | `python3 scripts/spec_run.py R06` |
+| R07 | tested | 7 | `python3 scripts/spec_run.py R07` |
+| R08 | tested | 1 | `python3 scripts/spec_run.py R08` |
+| R09 | tested | 1 | `python3 scripts/spec_run.py R09` |
+| R10 | tested | 1 | `python3 scripts/spec_run.py R10` |
+| R11 | tested | 3 | `python3 scripts/spec_run.py R11` |
+| R12 | tested | 5 | `python3 scripts/spec_run.py R12` |
+| R13 | tested | 5 | `python3 scripts/spec_run.py R13` |
+| R14 | tested | 6 | `python3 scripts/spec_run.py R14` |
+| R15 | tested | 5 | `python3 scripts/spec_run.py R15` |
+| R16 | tested | 2 | `python3 scripts/spec_run.py R16` |
+| R17 | tested | 4 | `python3 scripts/spec_run.py R17` |
+| R18 | tested | 0 | `python3 scripts/spec_run.py R18` |
+| R19 | tested | 2 | `python3 scripts/spec_run.py R19` |
+| R20 | tested | 1 | `python3 scripts/spec_run.py R20` |
+| R21 | tested | 1 | `python3 scripts/spec_run.py R21` |
+| R22 | tested | 2 | `python3 scripts/spec_run.py R22` |
+| R23 | tested | 1 | `python3 scripts/spec_run.py R23` |
+| R24 | tested | 2 | `python3 scripts/spec_run.py R24` |
+| R25 | tested | 3 | `python3 scripts/spec_run.py R25` |
+| R26 | tested | 10 | `python3 scripts/spec_run.py R26` |
+| R27 | tested | 18 | `python3 scripts/spec_run.py R27` |
 <!-- STATUS:END -->
 
 R18 is traced by the whole sealed file named in its `Files:` line (6 tests, byte-identical across labs), so its count here is 0.
