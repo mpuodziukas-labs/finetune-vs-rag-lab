@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- CI: scorecard action pinned to v2.5.0 (its image moved from gcr.io, whose pull now fails, to ghcr.io).
 - Dependency freeze now carries sha256 hashes for every pin (same versions), so installs run in hash-checking mode.
 
 ## 0.1.0
