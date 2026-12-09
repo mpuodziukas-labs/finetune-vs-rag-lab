@@ -1,5 +1,7 @@
 # finetune-vs-rag-lab
 
+Proves: a LoRA fine-tune and retrieval few-shot on the same base model can be measured head to head on one small labeled task on a laptop CPU, with no GPU spend.
+
 For engineers choosing between fine-tuning and retrieval on a small labeled task: one task, three approaches, measured head to head on a laptop CPU, no GPU spend.
 
 - **Task:** 10-way banking intent classification (a subset of the public BANKING77 dataset).
