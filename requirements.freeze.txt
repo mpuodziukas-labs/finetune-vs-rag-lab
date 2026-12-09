@@ -75,8 +75,8 @@ cuda-bindings==13.4.4 ; sys_platform == 'linux' \
 cuda-pathfinder==1.8.5 ; sys_platform == 'linux' \
     --hash=sha256:16d1026fdd78ac0222b966441de53dec3f0dbe6b1e2c43d19d92eb29bfd81e67
     # via cuda-bindings
-cuda-toolkit==13.2.2 ; sys_platform == 'linux' \
-    --hash=sha256:d12edc1aad1356236a2ee10c0d794b1aff5d3e79bfeca54867c3bb8e5afd87b0
+cuda-toolkit==13.5.0 ; sys_platform == 'linux' \
+    --hash=sha256:d5b168b8284af2bad07f313b4d9fd5af0d1c7d6a26b7b019f735784ef718a737
     # via torch
 filelock==4.2.5 \
     --hash=sha256:37d8fa4f8b5e9233612e68ab23bf64cae41771322c8797361088ae2895b12894 \
