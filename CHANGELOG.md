@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- docs: README reproduce block uses `--frozen`, gain row labeled descriptive, README back under the word budget (README pin in receipts/SHA256SUMS resealed).
 - Dependency freeze now carries sha256 hashes for every pin (same versions), so installs run in hash-checking mode.
 
 ## 0.1.0
