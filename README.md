@@ -2,8 +2,6 @@
 
 Proves: a LoRA fine-tune and retrieval few-shot on the same base model can be measured head to head on one small labeled task on a laptop CPU, with no GPU spend.
 
-For engineers choosing between fine-tuning and retrieval on a small labeled task: one task, three approaches, measured head to head on a laptop CPU, no GPU spend.
-
 - **Task:** 10-way banking intent classification (a subset of the public BANKING77 dataset).
 - **A. LoRA fine-tune** of a 135M-parameter open model with `peft`.
 - **B. Retrieval few-shot:** BM25 picks the most similar labeled examples for each query and puts them in the prompt of the same base model.
@@ -16,7 +14,7 @@ Every number in the tables below is generated from `receipts/*.json` by `make re
 <!-- P2:FOLD:BEGIN -->
 **A public take-home: scored 25/49 against a published rubric** ([RUBRIC](docs/rubric/RUBRIC.md), [SCORECARD](docs/rubric/SCORECARD.tsv)). Proves: every accuracy is regenerated from committed receipts by one command, and the audit goes red on a planted leak, wrong seed or no-op adapter. One command: `bash scripts/verify.sh`.
 
-Captured run: `demo/verify.transcript.txt` is the unedited output of that command, saved by a script (sha256 in `demo/verify.transcript.sha256`: `ee693dcc7c8290c8`); no screen recorder is used. Last 12 lines:
+Captured run: `demo/verify.transcript.txt` is the unedited output of that command (sha256 in `demo/verify.transcript.sha256`: `ee693dcc7c8290c8`). Last 12 lines:
 
 ```
 ok   selftest planted defects
@@ -33,7 +31,6 @@ ok   dewatermark
 GREEN 15/15 checks
 ```
 
-Contents: [Run it](#run-it) | [Limits](#honesty-statement-and-limitations) | [Results](#results) | [Objections](#objections-and-replies) | [Compared with](#compared-with) | [Evidence](EVIDENCE.md) | [Threat model](THREAT-MODEL.md) | [References](REFERENCES.md) | [License](#license)
 <!-- P2:FOLD:END -->
 
 ## Run it
@@ -44,11 +41,11 @@ uv sync --group dev --frozen && bash scripts/verify.sh
 
 A cold clone with pytest, numpy and pyyaml needs no model or network: `make test`, `make mutants` (5 planted defects), `make regen` (rebuilds the result blocks; `git diff` stays empty).
 
-Last line: `GREEN 15/15 checks`, about 25 seconds. The first run downloads the pinned dataset and tokenizer from model host provider-a (sha256-checked), so it needs network; `HF_HUB_OFFLINE=1` turns the cold clone RED. `make run` re-measures everything (about 11 minutes).
+Last line: `GREEN 15/15 checks` in about 25 seconds. The first run downloads the pinned dataset and tokenizer from model host provider-a (sha256-checked), so it needs network; `HF_HUB_OFFLINE=1` turns the cold clone RED. `make run` re-measures everything (about 11 minutes).
 
-**Real versus recorded:** every receipt is the output of a real run of this code (a model forward pass on a CPU); nothing is replayed from a cassette or simulated. No paid API is called.
+**Real versus recorded:** every receipt is the output of a real run of this code on a CPU. Nothing is replayed or simulated; no paid API is called.
 
-**Limits:** one seed, one dataset, a 135M model, 10 classes. 0.960 is a 10 class self re-split, not comparable to the published 93.66. Three-seed spread and a TF-IDF baseline are open.
+**Limits:** one seed, one dataset, a 135M model, 10 classes. 0.960 is not comparable to the published figures. Three-seed spread and a TF-IDF baseline are open.
 
 ## Honesty Statement and Limitations
 
@@ -169,10 +166,12 @@ Retrieve wins: Cost to absorb new labeled data; General-text perplexity vs base 
 Statistical ties: Accuracy, 25% of train.
 <!-- END:decision -->
 
+The gain row compares point estimates and has no significance test; accuracy at 25% is a tie (p=0.0696), so +27.7 versus +12.0 is descriptive. The tested win is at 100%.
+
 ## Reproduce from scratch
 
 ```bash
-uv sync --group dev          # lockfile: uv.lock
+uv sync --group dev --frozen  # lockfile: uv.lock, never re-resolved
 make run                     # the full experiment, sequential, receipts/ rewritten
 make verify                  # prints "GREEN N/N checks" or exits nonzero
 ```
@@ -181,7 +180,7 @@ make verify                  # prints "GREEN N/N checks" or exits nonzero
 
 ## Layout
 
-Code in `src/ftlab/`, config in `configs/default.yaml`, receipts in `receipts/`, gates in `scripts/`, requirements in `SPEC.md`, design in `DESIGN.md`, threats in `docs/THREAT-MODEL.md`, SLO in `docs/SLO.md`.
+Code in `src/ftlab/`, config in `configs/default.yaml`, receipts in `receipts/`, gates in `scripts/`, requirements in `SPEC.md`, design in `DESIGN.md`, threats in `docs/THREAT-MODEL.md`, SLO in `docs/SLO.md`, evidence in `EVIDENCE.md`.
 
 ## Third-party text
 
