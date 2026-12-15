@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- docs: Quickstart section in README with the test command (README pin in receipts/SHA256SUMS resealed).
 - fix: receipts/SHA256SUMS README pin resealed after the plain-wording README edit, so `make test` passes again.
 - docs: plain wording in README (2026-12-14)
 - docs: README reproduce block uses `--frozen`, gain row labeled descriptive, README back under the word budget (README pin in receipts/SHA256SUMS resealed).

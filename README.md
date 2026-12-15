@@ -33,13 +33,13 @@ GREEN 15/15 checks
 
 <!-- P2:FOLD:END -->
 
-## Run it
+## Quickstart
 
 ```bash
-uv sync --group dev --frozen && bash scripts/verify.sh
+make test
 ```
 
-A cold clone with pytest, numpy and pyyaml needs no model or network: `make test`, `make mutants` (5 planted defects), `make regen` (rebuilds the result blocks; `git diff` stays empty).
+Full check: `uv sync --group dev --frozen && bash scripts/verify.sh`. A cold clone with pytest, numpy and pyyaml needs no model or network for `make test`, `make mutants` (5 planted defects), `make regen` (rebuilds the result blocks).
 
 Last line: `GREEN 15/15 checks` in about 25 seconds. The first run downloads the pinned dataset and tokenizer from model host provider-a (sha256-checked), so it needs network; `HF_HUB_OFFLINE=1` turns the cold clone RED. `make run` re-measures everything (about 11 minutes).
 
