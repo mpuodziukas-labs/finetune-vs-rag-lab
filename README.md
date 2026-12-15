@@ -1,6 +1,6 @@
 # finetune-vs-rag-lab
 
-Proves: a LoRA fine-tune and retrieval few-shot on the same base model can be measured head to head on one small labeled task on a laptop CPU, with no GPU spend.
+Shows: a LoRA fine-tune and retrieval few-shot on the same base model can be measured head to head on one small labeled task on a laptop CPU, with no GPU spend.
 
 - **Task:** 10-way banking intent classification (a subset of the public BANKING77 dataset).
 - **A. LoRA fine-tune** of a 135M-parameter open model with `peft`.
@@ -12,7 +12,7 @@ Every number in the tables below is generated from `receipts/*.json` by `make re
 **Result:** fine-tune 0.960 vs retrieval few-shot 0.853 vs zero-shot 0.102 test accuracy (n=400, exact McNemar p<0.0001 for the first gap), measured on a laptop CPU.
 
 <!-- P2:FOLD:BEGIN -->
-**A public take-home: scored 25/49 against a published rubric** ([RUBRIC](docs/rubric/RUBRIC.md), [SCORECARD](docs/rubric/SCORECARD.tsv)). Proves: every accuracy is regenerated from committed receipts by one command, and the audit goes red on a planted leak, wrong seed or no-op adapter. One command: `bash scripts/verify.sh`.
+**A public take-home: scored 25/49 against a published rubric** ([RUBRIC](docs/rubric/RUBRIC.md), [SCORECARD](docs/rubric/SCORECARD.tsv)). Shows: every accuracy is regenerated from committed receipts by one command, and the audit goes red on a planted leak, wrong seed or no-op adapter. One command: `bash scripts/verify.sh`.
 
 Captured run: `demo/verify.transcript.txt` is the unedited output of that command (sha256 in `demo/verify.transcript.sha256`: `ee693dcc7c8290c8`). Last 12 lines:
 
@@ -58,7 +58,7 @@ Last line: `GREEN 15/15 checks` in about 25 seconds. The first run downloads the
 - Near-duplicate leakage is only partly controlled: exact duplicate texts are removed before splitting, paraphrases are not.
 - The forgetting probe is general-text perplexity, not a capability benchmark.
 - One seed, 1337, drives the split, the training and the bootstrap intervals (10000 resamples). It is set in `configs/default.yaml` and recorded in `receipts/results.json`.
-- `make selftest` plants five defects (leakage, wrong split, wrong seed, no-op adapter, wrong-split metric) and proves the audit catches each; it cannot prove the absence of defects the audit has no check for.
+- `make selftest` plants five defects (leakage, wrong split, wrong seed, no-op adapter, wrong-split metric) and shows the audit catches each; it cannot prove the absence of defects the audit has no check for.
 
 ## How it works
 
