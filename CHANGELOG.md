@@ -2,6 +2,7 @@
 
 ## 2026-12-16
 
+- test: generated README block gets its own 250-word bound; receipts objection restored to OBJECTIONS.md
 - fix: README word budget counts hand prose only; duplicate paragraph removed, objection line cite moved, README pin resealed
 - docs: first-screen if/then block, control map with OSCAL file, plainer README prose
 

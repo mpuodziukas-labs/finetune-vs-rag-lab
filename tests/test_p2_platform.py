@@ -137,7 +137,9 @@ def test_threat_model_rows() -> None:
 
 
 def test_readme_budget() -> None:
-    # the generated if-then block is bounded by its own gate; the budget covers hand-written prose
+    # the budget covers hand-written prose; the generated if-then block gets its own bound here
+    block = re.findall(r"<!-- if-then:begin.*?<!-- if-then:end -->", README, flags=re.S)
+    assert len(block) <= 1 and sum(len(x.split()) for x in block) <= 250
     assert len(re.sub(r"<!-- if-then:begin.*?<!-- if-then:end -->", "", README, flags=re.S).split()) <= 1800
     seen: set[str] = set()
     for ln in README.splitlines():

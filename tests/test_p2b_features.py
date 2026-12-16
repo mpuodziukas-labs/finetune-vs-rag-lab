@@ -85,7 +85,7 @@ def test_objections_cite_real_test_lines() -> None:
 
 
 def test_readme_under_1800_words_and_links_examples() -> None:
-    # the generated if-then block is bounded by its own gate; the budget covers hand-written prose
+    # hand-written prose only; the generated block is bounded in test_p2_platform.py::test_readme_budget
     assert len(re.sub(r"<!-- if-then:begin.*?<!-- if-then:end -->", "", read("README.md"), flags=re.S).split()) < 1800
 
 
