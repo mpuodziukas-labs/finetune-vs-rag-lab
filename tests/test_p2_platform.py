@@ -137,7 +137,8 @@ def test_threat_model_rows() -> None:
 
 
 def test_readme_budget() -> None:
-    assert len(README.split()) <= 1800
+    # the generated if-then block is bounded by its own gate; the budget covers hand-written prose
+    assert len(re.sub(r"<!-- if-then:begin.*?<!-- if-then:end -->", "", README, flags=re.S).split()) <= 1800
     seen: set[str] = set()
     for ln in README.splitlines():
         if len(ln) > 60 and not ln.startswith("|"):

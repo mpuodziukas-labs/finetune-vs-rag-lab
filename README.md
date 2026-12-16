@@ -65,8 +65,6 @@ Full check: `uv sync --group dev --frozen && bash scripts/verify.sh`. A cold clo
 
 Last line: `GREEN 15/15 checks` in about 25 seconds. The first run downloads the pinned dataset and tokenizer from model host provider-a (sha256-checked), so it needs network; `HF_HUB_OFFLINE=1` turns the cold clone RED. `make run` re-measures everything (about 11 minutes).
 
-**Real versus recorded:** every receipt is the output of a real run of this code on a CPU. Nothing is replayed or simulated; no paid API is called.
-
 **Limits:** one seed, one dataset, a 135M model, 10 classes. 0.960 is not comparable to the published figures. Three-seed spread and a TF-IDF baseline are open.
 
 ## Honesty Statement and Limitations
