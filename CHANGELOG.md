@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16
+
+- docs: first-screen if/then block, control map with OSCAL file, plainer README prose
+
 ## Unreleased
 - docs: Quickstart section in README with the test command (README pin in receipts/SHA256SUMS resealed).
 - fix: receipts/SHA256SUMS README pin resealed after the plain-wording README edit, so `make test` passes again.

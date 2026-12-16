@@ -244,9 +244,8 @@ def _blocks(r: dict[str, Any]) -> dict[str, str]:
     ft = [x["criterion"] for x in r["decision"] if x["winner"] == "fine-tune"]
     rt = [x["criterion"] for x in r["decision"] if x["winner"] == "retrieve"]
     ti = [x["criterion"] for x in r["decision"] if x["winner"] == "tie"]
-    dec += ["", f"Fine-tune wins: {'; '.join(ft) or 'none'}.", "",
-            f"Retrieve wins: {'; '.join(rt) or 'none'}.", "",
-            f"Statistical ties: {'; '.join(ti) or 'none'}."]  # fmt: skip
+    for head, rows in (("Fine-tune wins:", ft), ("Retrieve wins:", rt), ("Statistical ties:", ti)):
+        dec += ["", head, ""] + [f"- {c}" for c in (rows or ["none"])]
     _ = m
     return {"results": "\n".join(res), "training": "\n".join(tr), "efficiency": "\n".join(eff),
             "forgetting": "\n".join(forget), "cost": "\n".join(cost), "decision": "\n".join(dec)}  # fmt: skip

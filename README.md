@@ -1,6 +1,28 @@
 # finetune-vs-rag-lab
 
-Shows: a LoRA fine-tune and retrieval few-shot on the same base model can be measured head to head on one small labeled task on a laptop CPU, with no GPU spend.
+Shows: a LoRA fine-tune and retrieval few-shot on the same base model can be measured head to head. The test is one small labeled task on a laptop CPU, with no GPU spend.
+
+<!-- if-then:begin sha=73127503 -->
+Fails unless every planted mutant in the statistics and retrieval code turns tests red.
+
+| if | then | expect |
+|---|---|---|
+| you want to see five planted code mutants each caught by a named failing test | run `python3 -P scripts/mutants.py` | exit 0, last lines below |
+
+```text
+M2 bootstrap ignores the seed: RED (test_bootstrap_contains_mean_and_is_deterministic)
+M3 train overlaps dev: RED (test_disjoint_and_sizes)
+M4 retriever returns one extra: RED (test_rare_term_wins)
+M5 ties break the wrong way: RED (test_k_larger_than_corpus_and_ties_deterministic)
+mutants: 5/5 RED, original restored (never written)
+```
+
+| caught | limit |
+|---|---|
+| M1 McNemar p not doubled: RED; M2 bootstrap ignores the seed: RED; M3 train overlaps dev: RED; M4 retriever returns one extra: RED; M5 ties break the wrong way: RED; mutants 5/5 RED | Catches only the five planted defects. The make selftest audit needs a .venv with torch, absent in a cold clone. |
+
+Exit 0 means these checks passed on this repo's own cases. It does not grade any other result.
+<!-- if-then:end -->
 
 - **Task:** 10-way banking intent classification (a subset of the public BANKING77 dataset).
 - **A. LoRA fine-tune** of a 135M-parameter open model with `peft`.
@@ -58,7 +80,7 @@ Last line: `GREEN 15/15 checks` in about 25 seconds. The first run downloads the
 - Near-duplicate leakage is only partly controlled: exact duplicate texts are removed before splitting, paraphrases are not.
 - The forgetting probe is general-text perplexity, not a capability benchmark.
 - One seed, 1337, drives the split, the training and the bootstrap intervals (10000 resamples). It is set in `configs/default.yaml` and recorded in `receipts/results.json`.
-- `make selftest` plants five defects (leakage, wrong split, wrong seed, no-op adapter, wrong-split metric) and shows the audit catches each; it cannot prove the absence of defects the audit has no check for.
+- `make selftest` plants five defects (leakage, wrong split, wrong seed, no-op adapter, wrong-split metric) and shows the audit catches each. It cannot prove the absence of defects the audit has no check for.
 
 ## How it works
 
@@ -100,7 +122,7 @@ All results come from `receipts/results.json`.
 n_test = 400. McNemar exact (discordant pairs shown as A-wrong-B-right / A-right-B-wrong): A vs B p<0.0001 (9/52); A vs C p<0.0001 (3/346); B vs C p<0.0001 (14/314).
 <!-- END:results -->
 
-Comparability: this is a 10-class subset of BANKING77's 77 classes, re-split from the pooled train and test files, so 0.960 is not comparable to the published full-task figures (93.66 for BERT fine-tuned and 93.36 for USE+ConveRT on the 77-class task, arXiv 2003.04807).
+Comparability: this is a 10-class subset of BANKING77's 77 classes, re-split from the pooled train and test files. So 0.960 is not comparable to the published full-task figures (93.66 for BERT fine-tuned and 93.36 for USE+ConveRT on the 77-class task, arXiv 2003.04807).
 
 ### LoRA training (100% of the training split)
 
@@ -159,11 +181,22 @@ ESTIMATE, not a bill: wall time x an assumed $0.40/hour CPU instance (config `co
 | Cost to absorb new labeled data | retrain, 134 s measured | append to index, no gradient step | **retrieve** | structural; fine-tune figure is the measured 100% training time |
 | General-text perplexity vs base (lower ratio is better) | 1.090x | 1.000x (weights untouched) | **retrieve** | retrieve wins only if fine-tune degrades general text by more than 2% |
 
-Fine-tune wins: Accuracy, 100% of train; Gain from 25% to 100% of train (pp); Latency p50 (ms, batch 1); Prompt tokens per query; Marginal $ per 1k queries (estimate).
+Fine-tune wins:
 
-Retrieve wins: Cost to absorb new labeled data; General-text perplexity vs base (lower ratio is better).
+- Accuracy, 100% of train
+- Gain from 25% to 100% of train (pp)
+- Latency p50 (ms, batch 1)
+- Prompt tokens per query
+- Marginal $ per 1k queries (estimate)
 
-Statistical ties: Accuracy, 25% of train.
+Retrieve wins:
+
+- Cost to absorb new labeled data
+- General-text perplexity vs base (lower ratio is better)
+
+Statistical ties:
+
+- Accuracy, 25% of train
 <!-- END:decision -->
 
 The gain row compares point estimates and has no significance test; accuracy at 25% is a tie (p=0.0696), so +27.7 versus +12.0 is descriptive. The tested win is at 100%.
@@ -176,11 +209,11 @@ make run                     # the full experiment, sequential, receipts/ rewrit
 make verify                  # prints "GREEN N/N checks" or exits nonzero
 ```
 
-`make run` downloads the pinned files (sha256 checked) and runs the phases sequentially; about 11 minutes of wall time on the author's machine (one run, downloads excluded).
+`make run` downloads the pinned files (sha256 checked) and runs the phases sequentially. It takes about 11 minutes of wall time on the author's machine (one run, downloads excluded).
 
 ## Layout
 
-Code in `src/ftlab/`, config in `configs/default.yaml`, receipts in `receipts/`, gates in `scripts/`, requirements in `SPEC.md`, design in `DESIGN.md`, threats in `docs/THREAT-MODEL.md`, SLO in `docs/SLO.md`, evidence in `EVIDENCE.md`.
+Code in `src/ftlab/`, config in `configs/default.yaml`, receipts in `receipts/`, gates in `scripts/`, requirements in `SPEC.md`. Design in `DESIGN.md`, threats in `docs/THREAT-MODEL.md`, SLO in `docs/SLO.md`, evidence in `EVIDENCE.md`.
 
 ## Third-party text
 

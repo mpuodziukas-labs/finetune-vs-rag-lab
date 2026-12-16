@@ -1,0 +1,5 @@
+framework	control_id	gate	title
+NIST-800-53r5	SA-11	audit-planted	Developer Testing and Evaluation
+NIST-800-53r5	SI-7	readme-receipts	Software, Firmware, and Information Integrity
+NIST-800-53r5	SR-4	sbom-freeze	Provenance
+NIST-AI-RMF	MEASURE 2.1	mcnemar	AI systems evaluated for trustworthy characteristics
